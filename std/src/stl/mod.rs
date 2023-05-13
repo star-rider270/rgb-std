@@ -23,7 +23,9 @@ mod specs;
 mod stl;
 mod error;
 mod mime;
+mod chain;
 
+pub use chain::ProofOfReserves;
 pub(self) use error::Error;
 pub use mime::MediaType;
 pub use specs::{
