@@ -37,18 +37,19 @@ extern crate strict_encoding;
 #[cfg(all(feature = "serde", feature = "bitcoin"))]
 #[macro_use]
 extern crate serde;
+extern crate core;
 
 mod pile;
 mod stockpile;
 mod mound;
-#[cfg(feature = "bitcoin")]
-pub mod bitcoin;
+pub mod popls;
 
 #[cfg(feature = "bitcoin")]
 pub use bp::{Outpoint, Txid};
-pub use mound::{Excavate, Mound, SealType};
+pub use mound::{Excavate, Mound};
 #[cfg(feature = "fs")]
 pub use pile::fs::FilePile;
 pub use pile::Pile;
+pub use popls::SealType;
 pub use rgb::*;
 pub use stockpile::Stockpile;
