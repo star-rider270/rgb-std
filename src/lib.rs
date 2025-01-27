@@ -38,7 +38,6 @@ extern crate strict_encoding;
 #[macro_use]
 extern crate serde;
 
-extern crate core;
 pub extern crate rgb_invoice as invoice;
 
 mod pile;
@@ -46,6 +45,7 @@ mod stockpile;
 mod mound;
 mod info;
 pub mod popls;
+mod util;
 
 #[cfg(feature = "bitcoin")]
 pub use bp::{Outpoint, Txid};
@@ -59,3 +59,4 @@ pub use pile::fs::FilePile;
 pub use pile::{Index, Pile};
 pub use rgb::*;
 pub use stockpile::{Assignment, ConsumeError, CreateParams, EitherSeal, Stockpile};
+pub use util::{ContractRef, InvalidContractRef};
