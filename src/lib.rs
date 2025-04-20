@@ -47,6 +47,7 @@ mod mound;
 mod info;
 pub mod popls;
 mod util;
+pub mod providers;
 
 #[cfg(feature = "bitcoin")]
 pub use bp::{Outpoint, Txid};
@@ -58,8 +59,6 @@ pub use info::ContractInfo;
 #[cfg(feature = "fs")]
 pub use mound::file::{DirExcavator, DirMound};
 pub use mound::{Excavate, IssueError, Mound, MoundConsumeError, MAGIC_BYTES_CONSIGNMENT};
-#[cfg(feature = "fs")]
-pub use pile::fs::FilePile;
-pub use pile::{Pile, WitnessStatus};
+pub use pile::{OpRels, Pile, Witness, WitnessStatus};
 pub use rgb::*;
 pub use util::{ContractRef, InvalidContractRef};
