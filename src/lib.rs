@@ -44,23 +44,22 @@ pub extern crate rgb_invoice as invoice;
 
 mod pile;
 mod contract;
-mod mound;
 mod info;
 pub mod popls;
 mod util;
-mod api;
+mod contracts;
 
-pub use api::{ContractsApi, OpOut};
 #[cfg(feature = "bitcoin")]
 pub use bp::{Outpoint, Txid};
 pub use contract::{
-    Assignment, ConsumeError, Contract, CreateParams, EitherSeal, ImmutableState, OwnedState,
+    Assignment, ConsumeError, Contract, ContractState, CreateParams, EitherSeal, ImmutableState,
+    OwnedState, CONSIGNMENT_MAGIC_NUMBER, CONSIGNMENT_VERSION,
 };
+#[cfg(feature = "fs")]
+pub use contracts::dir::ContractsDir;
+pub use contracts::{ContractsApi, ContractsInmem, IssueError, OpOut};
 pub use hypersonic::*;
 pub use info::ContractInfo;
-#[cfg(feature = "fs")]
-pub use mound::file::{DirExcavator, DirMound};
-pub use mound::{Excavate, IssueError, Mound, MoundConsumeError, MAGIC_BYTES_CONSIGNMENT};
 #[cfg(feature = "fs")]
 pub use pile::fs::PileFs;
 pub use pile::{OpRels, Pile, Witness, WitnessStatus};
