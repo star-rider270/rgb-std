@@ -49,6 +49,8 @@ pub mod popls;
 mod util;
 mod contracts;
 mod stockpile;
+#[cfg(feature = "stl")]
+pub mod stl;
 
 #[cfg(feature = "bitcoin")]
 pub use bp::{Outpoint, Txid};
